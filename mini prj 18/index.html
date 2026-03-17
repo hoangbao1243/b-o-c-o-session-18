@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Quản Lý Sản Phẩm</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f5f5f5;
+margin:0;
+padding:20px;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+background:white;
+border-radius:15px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+padding:20px;
+}
+
+header{
+background:#1976D2;
+color:white;
+padding:30px;
+text-align:center;
+border-radius:10px;
+}
+
+form{
+background:#E3F2FD;
+padding:20px;
+margin-top:20px;
+border-radius:10px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+form input, form select, form textarea{
+padding:10px;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.addBtn{background:#4CAF50;color:white}
+.cancelBtn{background:#999;color:white}
+.deleteAll{background:red;color:white;margin-top:10px}
+
+.searchBox{
+margin:20px 0;
+display:flex;
+gap:10px;
+}
+
+.searchBox input{
+flex:2;
+padding:10px;
+}
+
+.searchBox select{
+flex:1;
+padding:10px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+thead{
+background:#1976D2;
+color:white;
+}
+
+th,td{
+padding:10px;
+border-bottom:1px solid #ddd;
+text-align:center;
+}
+
+.lowStock{
+color:red;
+font-weight:bold;
+}
+
+.price{
+color:green;
+font-weight:bold;
+}
+
+.editBtn{background:orange;color:white}
+.deleteBtn{background:red;color:white}
+
+footer{
+margin-top:20px;
+background:#E3F2FD;
+padding:20px;
+display:flex;
+justify-content:space-around;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+<h1>Hệ Thống Quản Lý Sản Phẩm</h1>
+<p>CRUD + Search + Filter + LocalStorage</p>
+</header>
+
+
+<form id="productForm">
+
+<input type="text" id="name" placeholder="Tên sản phẩm *">
+
+<select id="category">
+<option value="">Chọn danh mục</option>
+<option>Điện tử</option>
+<option>Thời trang</option>
+<option>Thực phẩm</option>
+<option>Đồ gia dụng</option>
+<option>Sách</option>
+<option>Khác</option>
+</select>
+
+<input type="number" id="price" placeholder="Giá (VNĐ)">
+<input type="number" id="quantity" placeholder="Số lượng">
+<textarea id="description" placeholder="Mô tả"></textarea>
+<button class="addBtn" type="submit">Thêm Sản Phẩm</button>
+<button class="cancelBtn" type="button" onclick="cancelEdit()">Hủy</button>
+
+</form>
+
+
+<div class="searchBox">
+<input type="text" id="search" placeholder="Tìm kiếm sản phẩm...">
+<select id="filter">
+<option value="all">Tất cả danh mục</option>
+<option>Điện tử</option>
+<option>Thời trang</option>
+<option>Thực phẩm</option>
+<option>Đồ gia dụng</option>
+<option>Sách</option>
+<option>Khác</option>
+</select>
+</div>
+
+
+<button class="deleteAll" onclick="deleteAll()">Xóa Tất Cả</button>
+
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Tên</th>
+<th>Danh mục</th>
+<th>Giá</th>
+<th>Số lượng</th>
+<th>Mô tả</th>
+<th>Thao tác</th>
+</tr>
+</thead>
+
+<tbody id="productTable"></tbody>
+
+</table>
+
+<footer>
+<div>
+<p>Tổng sản phẩm</p>
+<p id="totalProducts">0</p>
+</div>
+
+<div>
+<p>Tổng giá trị</p>
+<p id="totalValue">0</p>
+</div>
+<div>
+<p>Tổng số lượng</p>
+<p id="totalQuantity">0</p>
+</div>
+</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
